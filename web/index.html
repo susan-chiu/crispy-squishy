@@ -57,7 +57,7 @@ main.job #toast{top:78px}
 <main>
  <canvas id="c" tabindex="0" role="img" aria-label="脆皮捏捏，按住把殼捏碎；鍵盤可按空白鍵"></canvas>
  <button id="go">開聲音，按住捏下去</button>
- <div id="signs"><button class="sign" id="smash">捏爆煩惱</button><button class="sign" id="trip">環島</button><button class="sign" id="blind">盲盒</button></div>
+ <div id="signs"><button class="sign" id="smash">捏爆煩惱</button><button class="sign" id="trip"><img class="ic" src="assets/ui/04-map-pin.webp" alt="">環島</button><button class="sign" id="blind"><img class="ic" src="assets/ui/07-gift.webp" alt="">盲盒</button></div>
  <div id="order" hidden><canvas id="guest" width="150" height="150"></canvas><p><small id="where"></small><span id="says"></span></p><span id="clock"></span><button id="quit" aria-label="收攤離開">✕</button></div>
  <button id="turn" aria-label="轉一下"><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13c0-4 5-6 10-6s10 2 10 6-5 6-10 6"/><path d="M19 14.500l-5 4.500 5 4.500"/></svg></button>
  <div id="toast" role="status"></div>
@@ -113,19 +113,26 @@ p{margin:0}
 #map h2{display:flex;justify-content:space-between;align-items:center}#shut{width:44px;font-size:22px}
 #isle{display:block;width:100%;height:auto;max-height:46vh;margin:auto}#isle g[role=button]{cursor:pointer;outline:0}#isle g[role=button]:focus-visible circle{stroke:#1b4fa8;stroke-width:5}
 #stop{display:grid;grid-template-columns:84px minmax(0,1fr);gap:4px 12px;align-items:center;background:var(--paper);border-radius:20px;padding:12px;margin-top:8px}
-#stop canvas{width:84px;height:84px}#stop h3{margin:0;font-weight:400;font-size:22px;line-height:1.2}#stop p{font-size:16px;line-height:1.35}#stop .wide{grid-column:1/-1;margin-top:6px}
+#stop canvas{width:84px;height:84px}#stop .badge{width:84px;height:84px;object-fit:contain}
+.ic{width:1.1em;height:1.1em;vertical-align:-.2em;margin-right:4px}.ic-big{display:block;width:min(110px,36vw);margin:8px auto}
+#tut{text-align:center}#tut img{width:100%;display:block;margin:8px 0;border-radius:16px}
+#nonead{text-align:center}#nonead img{width:min(200px,60vw);display:block;margin:auto}
+#ach{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px;text-align:center;font-size:12px;line-height:1.2}
+#ach img{width:56px;height:56px;display:block;margin:auto}#ach .lock img{filter:grayscale(1) brightness(.6);opacity:.4}#stop h3{margin:0;font-weight:400;font-size:22px;line-height:1.2}#stop p{font-size:16px;line-height:1.35}#stop .wide{grid-column:1/-1;margin-top:6px}
 #stop .wide:disabled{background:#cfc4b2;color:#5a4a50;cursor:default}
 </style>
-<dialog id="map" aria-labelledby="mpt"><h2 id="mpt">環島夜市<button id="shut" aria-label="關閉">✕</button></h2><svg id="isle" viewBox="0 0 350 352"></svg><div id="stop"></div></dialog>
+<dialog id="map" aria-labelledby="mpt"><h2 id="mpt">環島夜市<button id="shut" aria-label="關閉">✕</button></h2><svg id="isle" viewBox="0 0 350 352"></svg><div id="stop"></div><div id="ach"></div></dialog>
 <dialog id="worry" aria-labelledby="wt"><h2 id="wt">今天想捏爆什麼？</h2><p>印在蠟殼上，捏碎它。</p>
 <input id="word" maxlength="8" autocomplete="off" enterkeyhint="done" aria-label="想捏爆的煩惱，最多 8 個字" placeholder="最多 8 個字"><div id="chips"></div>
 <fieldset><legend>印在哪裡</legend><div class="opt" style="grid-template-columns:1fr 1fr"><label><input type="radio" name="on" id="on0" value="boss" checked>老闆包</label><label><input type="radio" name="on" id="on1" value="">現在這款</label></div></fieldset>
 <button class="wide" id="print">印上去，開捏</button></dialog>
-<dialog id="box" aria-labelledby="xt"><h2 id="xt">盲盒蠟球</h2><p>普通 60%、稀有 30%、隱藏 10%。每天第一顆免費，之後看一段短片開一顆。重複送 80g 蠟屑，連兩次重複，下一顆必出新的。</p><div id="set"></div><button class="wide" id="buy"></button></dialog>
+<dialog id="box" aria-labelledby="xt"><h2 id="xt">盲盒蠟球</h2><p>普通 60%、稀有 30%、隱藏 10%。每天第一顆免費，之後看一段短片開一顆。重複送 80g 蠟屑，連兩次重複，下一顆必出新的。</p><img class="ic-big" src="assets/items/mystery-wax-ball.webp" alt=""><div id="set"></div><button class="wide" id="buy"></button></dialog>
 <dialog id="won" aria-labelledby="wn"><canvas id="pic" width="460" height="460"></canvas><span id="tier"></span><h2 id="wn"></h2><p id="wd"></p><button class="wide" id="take">捏它</button><button class="plain" id="more">再開一顆</button></dialog>
 <dialog id="ad" aria-label="廣告示意" style="text-align:center"><p>廣告</p><p id="adn" style="font-size:72px;line-height:1.2;color:var(--hot)">3</p><p style="font-size:15px">上架版會在這裡播真的短片</p></dialog>
 <dialog id="mixer" aria-labelledby="mt"><h2 id="mt">調一鍋自己的蠟</h2><div id="opts"></div><fieldset><legend>設定</legend><div class="opt" style="grid-template-columns:1fr 1fr"><label><input type="checkbox" id="snd" checked>聲音</label><label><input type="checkbox" id="vib" checked>震動</label></div></fieldset><button class="wide" id="apply">用這鍋裹下去</button><p style="font-size:14px;margin-top:14px">隱私：進度和你打的字只存在這支手機，不會上傳，我們不蒐集你的個人資料；看短片時由 Google AdMob 播放廣告。</p></dialog>
-<dialog id="end" aria-labelledby="et"><h2 id="et">收攤！</h2><p id="score">0 份</p><p id="best"></p><button class="wide" id="again">再開一攤</button><button id="close" style="width:100%;margin-top:6px">回去慢慢捏</button></dialog>
+<dialog id="tut" aria-labelledby="tt"><h2 id="tt">怎麼捏</h2><img src="assets/tutorial/tutorial-01-press.webp" alt="按住"><img src="assets/tutorial/tutorial-02-crack.webp" alt="裂開"><img src="assets/tutorial/tutorial-03-reward.webp" alt="獎勵"><button class="wide" onclick="this.closest('dialog').close()">開始捏</button></dialog>
+<dialog id="nonead" aria-labelledby="nt"><img src="assets/ui/empty-state-no-ad.webp" alt=""><h2 id="nt">現在沒有短片</h2><p>等一下再試，或先去別的攤位逛逛。</p><button class="wide" onclick="this.closest('dialog').close()">知道了</button></dialog>
+<dialog id="end" aria-labelledby="et"><h2 id="et">收攤！</h2><p id="score">0 份</p><p id="best"></p><button class="wide" id="share">分享戰績</button><button class="wide" id="again">再開一攤</button><button id="close" style="width:100%;margin-top:6px">回去慢慢捏</button></dialog>
 
 <script src="native.js"></script>
 <script src="ads.js"></script>
@@ -271,7 +278,7 @@ let sT=0;const saveNow=()=>{clearTimeout(sT);sT=0;try{const j=JSON.stringify(S);
 const save=()=>{clearTimeout(sT);sT=setTimeout(saveNow,300)};
 addEventListener('pagehide',saveNow);document.addEventListener('visibilitychange',()=>{if(document.hidden)saveNow()});
 for(const[id,c]of[['melon',1000],['cat',1500],['star',2200]])if(S.un.includes(id)){S.un=S.un.filter(u=>u!==id);S.g+=c}/* 換掉的造型退回蠟屑 */
-if(!S.un.includes('boss'))S.un.push('boss');save();
+if(!S.un.includes('boss'))S.un.push('boss');save();if(!S.tut)setTimeout(()=>$('tut').showModal(),900);$('tut').addEventListener('close',()=>{S.tut=1;save()});
 let word='',sil=null;
 let toy=TOYS.find(t=>t.id===S.toy&&S.un.includes(t.id))||TOYS[0],job=null;
 const coatI=()=>job?0:S.coat,thickI=()=>job?job.o.th??1:S.thick;
@@ -511,7 +518,7 @@ let tt;function toast(m){const e=$('toast');e.textContent=m;e.classList.add('on'
 addEventListener('resize',()=>{rc=null});addEventListener('scroll',()=>{rc=null},{passive:true});
 const hands=new Map(),pos=e=>{rc??=cv.getBoundingClientRect();const b=rc;return[(e.clientX-b.left-cx)/k,(e.clientY-b.top-cy)/k]};
 const inside=(x,y)=>!!coreAt(x,y);
-function press(id,x,y){
+function press(id,x,y){S.pc=(S.pc||0)+1;
  wake();$('go').hidden=true;if(dip>0||job?.dead)return;
  const h={x,y,ox:x,oy:y,t:0,sp:0,acc:0,on:inside(x,y),gt:0};hands.set(id,h);
  if(h.on){h.d={x,y,p:0,px:0,py:0,vx:0,vy:0,down:1};dents.push(h.d);if(dents.length>8)dents.shift();sqv+=5;if(job)job.run=1;
@@ -612,6 +619,8 @@ function startRush(){wake();$('go').hidden=true;if(toy===BALL&&done)return;rushO
 function endRush(){rushOn=false;for(const id of[...hands.keys()])lift(id);$('rush').textContent='30 秒出餐';const rec=rushN>S.bn;S.bn=Math.max(S.bn,rushN);save();gain(0);ding();$('score').textContent=rushN+' 份';$('best').textContent=rec?'新紀錄！':`這輪 ${rushG}g，最高紀錄 ${S.bn} 份`;signs();$('end').showModal()}
 $('rush').onclick=()=>{if(rushOn){rushT=0;return}if(busy())return;startRush()};
 $('again').onclick=()=>{$('end').close();startRush()};
+function renderAch(){const A=[['30 秒服務挑戰','achievement-01-30-second-service',(S.bn||0)>0],['環島七站','achievement-02-island-tour',STOPS.every(got)],['捏 100 次','achievement-03-100-squishes',(S.pc||0)>=100],['首次開盲盒','achievement-04-first-mystery-box',(S.ob||0)>=1]];$('ach').innerHTML=A.map(([n,f,ok])=>`<figure class="${ok?'':'lock'}" style="margin:0"><img src="assets/achievements/${f}.webp" alt=""><figcaption>${n}</figcaption></figure>`).join('')}
+$('share').onclick=async()=>{try{await document.fonts.load('64px Huninn').catch(()=>{});const cv=document.createElement('canvas');cv.width=1080;cv.height=1920;const g2=cv.getContext('2d');const ld=u=>new Promise((ok,no)=>{const m=new Image();m.onload=()=>ok(m);m.onerror=no;m.src=u});const[bg,wm]=await Promise.all([ld('assets/sharing/night-market-share-card.webp'),ld('assets/brand/crisp-wordmark.webp')]);g2.drawImage(bg,0,0,1080,1920);g2.drawImage(wm,240,220,600,300);g2.textAlign='center';g2.fillStyle='#2b1320';g2.font='160px Huninn,"PingFang TC",sans-serif';g2.fillText(rushN+' 份',540,1000);g2.font='64px Huninn,"PingFang TC",sans-serif';g2.fillText('30 秒，捏出這麼多脆皮',540,1100);const blob=await new Promise(r=>cv.toBlob(r,'image/png'));const file=new File([blob],'crispy-squishy-score.png',{type:'image/png'});if(navigator.canShare?.({files:[file]}))await navigator.share({files:[file],title:'脆一下'});else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='crispy-squishy-score.png';a.click()}}catch(e){toast('分享失敗，請再試一次')}};
 $('close').onclick=()=>{$('end').close();redip()};
 
 /* ---------- 捏爆煩惱 ---------- */
@@ -637,11 +646,11 @@ $('blind').onclick=()=>{wake();if(busy())return;if(toy===BALL)return toast('先�
 /* App 版由 window.__ad 播放 AdMob 獎勵廣告；網頁試玩版只顯示示意畫面 */
 const demoAd=()=>new Promise(ok=>{const e=$('ad');let n=3;$('adn').textContent=n;e.showModal();const t=setInterval(()=>{$('adn').textContent=--n;if(n<1){clearInterval(t);e.close();ok(true)}},1000);e.oncancel=v=>v.preventDefault()});
 let adBusy=0;
-async function buy(){if(adBusy)return;if(needAd()){adBusy=1;toast('短片載入中…');let ok=false;try{ac?.suspend();ok=await(window.__ad||demoAd)()}catch{}adBusy=0;wake();if(ok!==true)return toast(ok==='none'?'現在沒有短片，等一下再試':'短片要看完才能開');}
+async function buy(){if(adBusy)return;if(needAd()){adBusy=1;toast('短片載入中…');let ok=false;try{ac?.suspend();ok=await(window.__ad||demoAd)()}catch{}adBusy=0;wake();if(ok!==true){if(ok==='none')$('nonead').showModal();else toast('短片要看完才能開');return}}
  else S.free=day();S.pend=roll().id;save();openBall()}
 $('buy').onclick=()=>{$('box').close();buy()};
 let prize;
-function reveal(){if(toy!==BALL||!S.pend)return;nextStop=null;prize=TOYS.find(t=>t.id===S.pend);const dup=S.un.includes(prize.id);S.pend='';if(dup){S.dup++;gain(80)}else{S.dup=0;S.un.push(prize.id)}save();
+function reveal(){if(toy!==BALL||!S.pend)return;nextStop=null;prize=TOYS.find(t=>t.id===S.pend);S.ob=(S.ob||0)+1;const dup=S.un.includes(prize.id);S.pend='';if(dup){S.dup++;gain(80)}else{S.dup=0;S.un.push(prize.id)}save();
  const c=$('pic').getContext('2d');c.clearRect(0,0,460,460);c.drawImage(thumb(prize),0,0,460,460);$('tier').textContent=prize.bl;$('tier').style.background=TC[prize.bl];$('wn').textContent=prize.n;
  $('wd').textContent=dup?'這款有了，送你 80g 蠟屑':`新的！盲盒收集 ${BL.filter(t=>S.un.includes(t.id)).length}/${BL.length}`;$('more').textContent='看短片，再開一顆';
  for(const id of[...hands.keys()])lift(id);ding();buzz([30,40,60]);signs();$('won').showModal()}
@@ -654,6 +663,7 @@ for(const d of['worry','box','map'])$(d).onclick=e=>{if(e.target===$(d))$(d).clo
 
 /* ---------- 環島夜市 ---------- */
 /* 點單：t 小吃、say 台詞、sec 限時、th 殼厚 */
+const BADGE=['badge-01-keelung-miaokou','badge-02-shilin','badge-03-fengjia','badge-04-tainan-garden','badge-05-liuhe','badge-06-dongdamen','badge-07-luodong'];
 const STOPS=[
 {id:'ke',n:'基隆廟口',c:'基隆',p:[121.74,25.13],w:'sand',o:[{t:'bao',say:'老闆，小籠包一份！'},{t:'berry',say:'我女兒要草莓糖葫蘆'},{t:'sand',say:'營養三明治，美乃滋加爆'}]},
 {id:'sl',n:'士林夜市',c:'台北',p:[121.525,25.09],w:'chick',l:1,o:[{t:'tofu',say:'臭豆腐，臭一點沒關係'},{t:'boba',say:'珍奶快點，捷運要來了',sec:30},{t:'chick',say:'雞排不切，皮要厚',th:2}]},
@@ -671,8 +681,8 @@ function map(){
  $('isle').innerHTML=`<path d="${d}" transform="translate(5 8)" fill="#2b132030"/><path d="${d}" fill="#7cc653" stroke="#fffaf0" stroke-width="6" stroke-linejoin="round"/><path d="M190 70Q236 100 214 170T168 296" fill="none" stroke="#4f9d2e" stroke-width="22" stroke-linecap="round" opacity=".5"/>
  <polyline points="${[...Q,Q[0]].map(p=>p.join()).join(' ')}" fill="none" stroke="#fffaf0" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round"/>`+STOPS.map((s,i)=>{const[x,y]=Q[i],ok=open(i),g=got(s),L=s.l;return`<g role="button" tabindex="0" data-i="${i}" aria-label="${s.n}${g?'，已蓋章':ok?'':'，未開放'}"><rect x="${L?x-118:x-14}" y="${y-19}" width="132" height="38" fill="transparent"/>${i===sel?`<circle cx="${x}" cy="${y}" r="17" fill="#fffaf0"/>`:''}<circle cx="${x}" cy="${y}" r="11" fill="${g?'#e5322d':ok?'#ffc83d':'#8a8f86'}" stroke="#2b1320" stroke-width="2.5"/>${g?`<path d="M${x-5} ${y}l4 4 7-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`:''}<text x="${L?x-20:x+20}" y="${y+6}" text-anchor="${L?'end':'start'}" font-size="17" fill="#2b1320" stroke="#eefaf6" stroke-width="4" paint-order="stroke" stroke-linejoin="round">${s.n}</text></g>`}).join('');
  const s=STOPS[sel],w=toyOf(s.w),k=S.tr[s.id]||0,ok=open(sel),g=got(s);
- $('stop').innerHTML=`<canvas width="170" height="170"></canvas><div><h3>${s.n}</h3><p>${g?`已拿到${w.n}，再出攤多賺 100g`:`3 位客人，出完送「${w.n}」${k?`<br>已出 ${k} 份`:''}`}</p></div><button class="wide" id="stall" ${ok?'':'disabled'}>${ok?(k&&!g?'繼續出攤':'開始出攤'):`先完成${STOPS[sel-1]?.n}`}</button>`;
- const c=$('stop').firstChild.getContext('2d');c.drawImage(thumb(w),0,0,170,170);
+ $('stop').innerHTML=`${g?`<img class="badge" src="assets/badges/${BADGE[sel]}.webp" alt="">`:'<canvas width="170" height="170"></canvas>'}<div><h3>${s.n}</h3><p>${g?`已拿到${w.n}，再出攤多賺 100g`:`3 位客人，出完送「${w.n}」${k?`<br>已出 ${k} 份`:''}`}</p></div><button class="wide" id="stall" ${ok?'':'disabled'}>${ok?(k&&!g?'繼續出攤':'開始出攤'):`先完成${STOPS[sel-1]?.n}`}</button>`;
+ const f0=$('stop').firstChild;if(f0.getContext)f0.getContext('2d').drawImage(thumb(w),0,0,170,170);renderAch();
  $('stall').onclick=()=>{$('map').close();$('go').hidden=true;startJob(s,g?0:k)};
 }
 $('isle').onclick=e=>{const b=e.target.closest('[data-i]');if(b){sel=+b.dataset.i;map()}};
