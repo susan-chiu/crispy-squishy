@@ -1,6 +1,6 @@
 /* 盲盒獎勵廣告（AdMob，App 專用）。每天第一顆免費，之後看完短片開一顆。
-   目前是 Google 官方測試 ID，看得到「Test Ad」。上架前到 AdMob 建立 App 與「獎勵廣告」單元，換掉下面兩行 unit，
-   App ID 則換 android/app/build.gradle 的 admobAppId 與 ios/App/App/Info.plist 的 GADApplicationIdentifier，最後把 TESTING 改成 false。 */
+   iOS 已使用正式 AdMob 獎勵單元；Android 仍是 Google 官方測試 ID（會顯示「Test Ad」）。
+   Android 正式上架前：到 AdMob 建立 Android App 與「獎勵廣告」單元，換掉下面 UNIT.android，App ID 換 android/app/build.gradle 的 admobAppId，並把 TESTING 改成 false。 */
 (function () {
   var C = window.Capacitor;
   if (!C || !C.isNativePlatform || !C.isNativePlatform()) return;

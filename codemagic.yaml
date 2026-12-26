@@ -5,6 +5,9 @@ workflows:
     name: 脆一下 Android（AAB）
     instance_type: mac_mini_m2
     max_build_duration: 60
+    cache:
+      cache_paths:
+        - $HOME/.npm
     environment:
       android_signing:
         - "C7:1D:28:77:9B:FE:74:06:81:9C:F5:92:89:E0:B6:9B:B0:85:66:B4:BE:84:7A:D8:7A:A6:F4:36:BB:90:A4:66"  # 共用謎匣的上傳金鑰（Codemagic 裡已經有）
@@ -47,6 +50,9 @@ workflows:
     name: 脆一下 iOS（TestFlight）
     instance_type: mac_mini_m2
     max_build_duration: 60
+    cache:
+      cache_paths:
+        - $HOME/.npm
     integrations:
       app_store_connect: subverse_asc   # 沿用同一個 Apple 帳號的金鑰
     environment:
@@ -58,7 +64,7 @@ workflows:
       vars:
         XCODE_PROJECT: ios/App/App.xcodeproj
         XCODE_SCHEME: App
-        APP_STORE_APPLE_ID: none   # App Store Connect 建好 App 後，換成那串數字
+        APP_STORE_APPLE_ID: "6852350023"   # 脆一下｜脆皮捏捏 在 App Store Connect 的 App ID（build 號自動從 TestFlight 最新版 +1）
     scripts:
       - name: 安裝套件並同步
         script: |
