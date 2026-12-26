@@ -5,8 +5,8 @@
 <title>脆一下｜脆皮捏捏</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="fonts/huninn.css">
-<script src="native.js"></script>
-<script src="ads.js"></script>
+
+
 <style>
 :root{--sat:var(--safe-area-inset-top,env(safe-area-inset-top,0px));--sab:var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px));color-scheme:light;--bg:#ffc83d;--ink:#2b1320;--paper:#fffaf0;--blue:#1b4fa8;--hot:#e5322d}
 *{box-sizing:border-box;min-width:0}
@@ -127,6 +127,8 @@ p{margin:0}
 <dialog id="mixer" aria-labelledby="mt"><h2 id="mt">調一鍋自己的蠟</h2><div id="opts"></div><fieldset><legend>設定</legend><div class="opt" style="grid-template-columns:1fr 1fr"><label><input type="checkbox" id="snd" checked>聲音</label><label><input type="checkbox" id="vib" checked>震動</label></div></fieldset><button class="wide" id="apply">用這鍋裹下去</button><p style="font-size:14px;margin-top:14px">隱私：進度和你打的字只存在這支手機，不會上傳，我們不蒐集你的個人資料；看短片時由 Google AdMob 播放廣告。</p></dialog>
 <dialog id="end" aria-labelledby="et"><h2 id="et">收攤！</h2><p id="score">0 份</p><p id="best"></p><button class="wide" id="again">再開一攤</button><button id="close" style="width:100%;margin-top:6px">回去慢慢捏</button></dialog>
 
+<script src="native.js"></script>
+<script src="ads.js"></script>
 <script src="art.js"></script>
 <script>
 {
@@ -265,7 +267,9 @@ const SND=[['清脆',5200,1.6,.35],['酥鬆',3000,.9,.2],['低沉',1350,1.3,.8]]
 /* ---------- save ---------- */
 let S={g:0,un:['yolk','berry','bao'],toy:'yolk',best:0,bn:0,st:{},coat:0,thick:1,snd:0,tr:{},wc:0,draft:'',free:'',pend:'',dup:0};
 try{Object.assign(S,JSON.parse(localStorage.getItem('crispy1')||'{}'))}catch{}
-const save=()=>{try{const j=JSON.stringify(S);localStorage.setItem('crispy1',j);window.__saved?.(j)}catch{}};
+let sT=0;const saveNow=()=>{clearTimeout(sT);sT=0;try{const j=JSON.stringify(S);localStorage.setItem('crispy1',j);window.__saved?.(j)}catch{}};
+const save=()=>{clearTimeout(sT);sT=setTimeout(saveNow,300)};
+addEventListener('pagehide',saveNow);document.addEventListener('visibilitychange',()=>{if(document.hidden)saveNow()});
 for(const[id,c]of[['melon',1000],['cat',1500],['star',2200]])if(S.un.includes(id)){S.un=S.un.filter(u=>u!==id);S.g+=c}/* 換掉的造型退回蠟屑 */
 if(!S.un.includes('boss'))S.un.push('boss');save();
 let word='',sil=null;
@@ -291,7 +295,7 @@ const buzz=n=>{if(S.mv)return;if(window.__buzz)return window.__buzz(n);try{navig
 
 /* ---------- stage ---------- */
 const cv=$('c'),g=cv.getContext('2d');
-let W=1,H=1,D=1,k=1,cx=0,cy=0,T=2,rx=190,tex,shards=[],space=30,deb=[],bits=[],pops=[],goo=[],dents=[],queue=[],dip=0,dipLen=.9,firstCrack=true,done=false,shake=0,sq=0,sqv=0,time=0,combo=0,comboT=0,rushT=0,rushG=0,rushN=0,rushOn=false,removed=0;
+let rc=null,W=1,H=1,D=1,k=1,cx=0,cy=0,T=2,rx=190,tex,shards=[],space=30,deb=[],bits=[],pops=[],goo=[],dents=[],queue=[],dip=0,dipLen=.9,firstCrack=true,done=false,shake=0,sq=0,sqv=0,time=0,combo=0,comboT=0,rushT=0,rushG=0,rushN=0,rushOn=false,removed=0;
 const shellLeft=()=>shards.length?1-removed/shards.length:1;
 const path=(c,pts,z=1,fn)=>{c.beginPath();pts.forEach((p,i)=>{let q=[p[0]*z,p[1]*z];if(fn)q=fn(q[0],q[1]);i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])});c.closePath()};
 
@@ -329,8 +333,9 @@ function sprite(s,cr){
  return{m,x:x0-s.x,y:y0-s.y,w,h};
 }
 function size(){
+ rc=null;
  const b=cv.parentNode.getBoundingClientRect();if(b.width<10||b.height<10)return;
- W=b.width;H=b.height;D=Math.min(devicePixelRatio||1,2.5);cv.width=W*D;cv.height=H*D;
+ W=b.width;H=b.height;D=Math.min(devicePixelRatio||1,innerWidth<800?2:2.5);cv.width=W*D;cv.height=H*D;
  const ok=k;k=Math.min(W/372,H/440,2);cx=W/2;rx=Math.min(W/2/k-8,235);
  if(!tex)build()
 }
@@ -503,7 +508,8 @@ let hudV='';
 function hud(){const p=Math.round(shellLeft()*100),v=toy===BALL&&done?'要開獎了…':p===100?toy.d:done?(toy.pearl?'爆出珍珠了，繼續揉':'剩下軟芯，繼續揉'):`殼剩 ${p}%`;if(v!==hudV)$('left').textContent=hudV=v}
 let tt;function toast(m){const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2200)}
 
-const hands=new Map(),pos=e=>{const b=cv.getBoundingClientRect();return[(e.clientX-b.left-cx)/k,(e.clientY-b.top-cy)/k]};
+addEventListener('resize',()=>{rc=null});addEventListener('scroll',()=>{rc=null},{passive:true});
+const hands=new Map(),pos=e=>{rc??=cv.getBoundingClientRect();const b=rc;return[(e.clientX-b.left-cx)/k,(e.clientY-b.top-cy)/k]};
 const inside=(x,y)=>!!coreAt(x,y);
 function press(id,x,y){
  wake();$('go').hidden=true;if(dip>0||job?.dead)return;
