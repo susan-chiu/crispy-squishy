@@ -1,0 +1,12 @@
+{
+  "appId": "com.susanchiu.crispysquishy",
+  "appName": "脆皮捏捏",
+  "webDir": "web",
+  "backgroundColor": "#ffc83d",
+  "ios": { "contentInset": "never", "scheme": "App", "allowsLinkPreview": false },
+  "android": { "allowMixedContent": false, "webContentsDebuggingEnabled": false },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 700, "backgroundColor": "#ffc83d", "showSpinner": false, "launchAutoHide": true },
+    "SystemBars": { "insetsHandling": "css", "style": "DARK" }
+  }
+}
