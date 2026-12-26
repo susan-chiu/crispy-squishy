@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">脆皮捏捏</string>
-    <string name="title_activity_main">脆皮捏捏</string>
+    <string name="app_name">脆一下</string>
+    <string name="title_activity_main">脆一下</string>
     <string name="package_name">com.susanchiu.crispysquishy</string>
     <string name="custom_url_scheme">com.susanchiu.crispysquishy</string>
 </resources>

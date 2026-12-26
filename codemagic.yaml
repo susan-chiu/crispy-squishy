@@ -1,8 +1,8 @@
-# 脆皮捏捏 — Codemagic 打包設定（和謎匣同一套）
+# 脆一下 — Codemagic 打包設定（和謎匣同一套）
 # 沒有自動觸發：到 Codemagic 按 Start new build 才會跑，不會偷用免費分鐘數。
 workflows:
   android-release:
-    name: 脆皮捏捏 Android（AAB）
+    name: 脆一下 Android（AAB）
     instance_type: mac_mini_m2
     max_build_duration: 60
     environment:
@@ -44,7 +44,7 @@ workflows:
           - yskyskygirl19830613@gmail.com
 
   ios-release:
-    name: 脆皮捏捏 iOS（TestFlight）
+    name: 脆一下 iOS（TestFlight）
     instance_type: mac_mini_m2
     max_build_duration: 60
     integrations:

@@ -1,6 +1,6 @@
 {
   "appId": "com.susanchiu.crispysquishy",
-  "appName": "脆皮捏捏",
+  "appName": "脆一下",
   "webDir": "web",
   "backgroundColor": "#ffc83d",
   "ios": { "contentInset": "never", "scheme": "App", "allowsLinkPreview": false },
